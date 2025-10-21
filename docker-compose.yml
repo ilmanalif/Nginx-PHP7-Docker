@@ -1,0 +1,40 @@
+name: nginx-php7
+services:
+    nginx-php7:
+        cpu_shares: 90
+        command: []
+        container_name: nginx-php7
+        deploy:
+            resources:
+                limits:
+                    memory: "3763339264"
+        hostname: nginx-php7
+        image: skiychan/nginx-php7:latest
+        labels:
+            icon: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nginx-banner.png
+        network_mode: bridge
+        ports:
+            - target: 80
+              published: "8881"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /DATA/AppData/nginx-php7
+              target: /data/wwwroot
+networks:
+    default:
+        name: nginx-php7
+x-casaos:
+    author: self
+    category: self
+    hostname: ""
+    icon: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nginx-banner.png
+    index: /
+    is_uncontrolled: false
+    port_map: "8881"
+    scheme: http
+    store_app_id: nginx-php7
+    title:
+        custom: nginx-php7
+        en_us: nginx-php7
